@@ -10,7 +10,7 @@ This document was generated automatically by a [program](/src/Examples/console/C
 public static void demo_001()
 {
     // create a new ScottPlot figure
-    Figure fig = new Figure(640, 480);
+    var fig = new ScottPlot.Figure(640, 480);
     fig.title = "Super Special Data";
     fig.yLabel = "Random Walk";
     fig.xLabel = "Sample Number";
@@ -42,7 +42,7 @@ public static void demo_001()
 
 public static void demo_002()
 {
-    Figure fig = new Figure(640, 480);
+    var fig = new ScottPlot.Figure(640, 480);
     fig.title = "Super Special Data";
     fig.yLabel = "Random Walk";
     fig.xLabel = "Sample Number";
@@ -69,7 +69,7 @@ public static void demo_002()
 
 public static void demo_003()
 {
-    Figure fig = new Figure(640, 480);
+    var fig = new ScottPlot.Figure(640, 480);
     fig.title = "Super Special Data";
     fig.yLabel = "Random Walk";
     fig.xLabel = "Sample Number";
@@ -101,7 +101,7 @@ public static void demo_003()
 
 public static void demo_004()
 {
-    Figure fig = new Figure(640, 480);
+    var fig = new ScottPlot.Figure(640, 480);
     fig.title = "Super Special Data";
     fig.yLabel = "Random Walk";
     fig.xLabel = "Sample Number";
@@ -134,7 +134,7 @@ public static void demo_004()
 
 public static void demo_005()
 {
-    Figure fig = new Figure(640, 480);
+    var fig = new ScottPlot.Figure(640, 480);
     fig.title = "Super Special Data";
     fig.yLabel = "Random Walk";
     fig.xLabel = "Sample Number";
@@ -173,7 +173,7 @@ public static void demo_005()
 public static void demo_006()
 {
     // create a new ScottPlot figure
-    Figure fig = new Figure(640, 480);
+    var fig = new ScottPlot.Figure(640, 480);
     fig.title = "Super Special Data";
     fig.yLabel = "Random Walk";
     fig.xLabel = "Sample Number";
@@ -199,6 +199,95 @@ public static void demo_006()
 ![](demo_006.png)
 
 
+## demo_007
+
+```C#
+/// Draw a square with an X in it
+
+public static void demo_007()
+{
+    // create a new ScottPlot figure
+    var fig = new ScottPlot.Figure(640, 480);
+
+    // zoom and pan axes before drawing on them
+    fig.Zoom(.8, .8);
+
+    // draw a blue X
+    fig.PlotLine(-10, 10, -10, 10, 5, Color.Blue);
+    fig.PlotLine(-10, 10, 10, -10, 5, Color.Blue);
+
+    // draw a red rectangle
+    double[] Xs = { -10, 10, 10, -10, -10 };
+    double[] Ys = { -10, -10, 10, 10, -10 };
+    fig.PlotLines(Xs, Ys, 5, Color.Red);
+
+    // save the file
+    fig.Save("output/demo_007.png");
+}
+```
+![](demo_007.png)
+
+
+## demo_008
+
+```C#
+/// Pan by a certain distance (in axis units)
+
+public static void demo_008()
+{
+    // create a new ScottPlot figure
+    var fig = new ScottPlot.Figure(640, 480);
+
+    // zoom and pan axes before drawing on them
+    fig.Zoom(.8, .8);
+    fig.Pan(4, 4);
+
+    // draw a blue X
+    fig.PlotLine(-10, 10, -10, 10, 5, Color.Blue);
+    fig.PlotLine(-10, 10, 10, -10, 5, Color.Blue);
+
+    // draw a red rectangle
+    double[] Xs = { -10, 10, 10, -10, -10 };
+    double[] Ys = { -10, -10, 10, 10, -10 };
+    fig.PlotLines(Xs, Ys, 5, Color.Red);
+
+    // save the file
+    fig.Save("output/demo_008.png");
+}
+```
+![](demo_008.png)
+
+
+## demo_009
+
+```C#
+/// Pan by a certain number of PIXELS (useful for mouse tracking)
+
+public static void demo_009()
+{
+    // create a new ScottPlot figure
+    var fig = new ScottPlot.Figure(640, 480);
+
+    // zoom and pan axes before drawing on them
+    fig.Zoom(.8, .8);
+    fig.PanPixels(100, 100);
+
+    // draw a blue X
+    fig.PlotLine(-10, 10, -10, 10, 5, Color.Blue);
+    fig.PlotLine(-10, 10, 10, -10, 5, Color.Blue);
+
+    // draw a red rectangle
+    double[] Xs = { -10, 10, 10, -10, -10 };
+    double[] Ys = { -10, -10, 10, 10, -10 };
+    fig.PlotLines(Xs, Ys, 5, Color.Red);
+
+    // save the file
+    fig.Save("output/demo_009.png");
+}
+```
+![](demo_009.png)
+
+
 ## demo_101
 
 ```C#
@@ -207,7 +296,7 @@ public static void demo_006()
 public static void demo_101()
 {
     // create a new ScottPlot figure
-    Figure fig = new Figure(640, 480);
+    var fig = new ScottPlot.Figure(640, 480);
     fig.title = "Direct Graphics Drawing";
     fig.yLabel = "Pure Awesomeness";
     fig.xLabel = "Relative Time (years)";
