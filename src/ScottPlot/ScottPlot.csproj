@@ -45,6 +45,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DataGen.cs" />
+    <Compile Include="Histogram.cs" />
     <Compile Include="MouseTracker.cs" />
     <Compile Include="Plottable.cs" />
     <Compile Include="PlottableAxLine.cs" />
