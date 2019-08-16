@@ -5,6 +5,7 @@ using System.Diagnostics;
 
 namespace ScottPlot
 {
+
     public partial class FormsPlot : UserControl
     {
         public Plot plt = new Plot();
