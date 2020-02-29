@@ -21,8 +21,7 @@ namespace ScottPlot.Demo.WPF
         public AboutControl()
         {
             InitializeComponent();
-            Version version = typeof(ScottPlot.Plot).Assembly.GetName().Version;
-            VersionLabel.Content = $"version {version.Major}.{version.Minor}.{version.Build}";
+            VersionLabel.Content = $"version {Tools.GetVersionString()}";
         }
     }
 }
