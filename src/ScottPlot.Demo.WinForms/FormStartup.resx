@@ -117,7 +117,4 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="label3.Text" xml:space="preserve">
-    <value>The ScottPlot Cookbook is a collection of simple-case plots which demonstrates how to use most of the functions of ScottPlot. Plots shown in the cookbook can be created from console applications or displayed interactively in user controls.</value>
-  </data>
 </root>
