@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.formsPlot1 = new ScottPlot.FormsPlot();
             this.label1 = new System.Windows.Forms.Label();
             this.SuspendLayout();
@@ -61,7 +62,7 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.formsPlot1);
             this.Name = "ShowValueOnHover";
-            this.Text = "ShowValueOnHover";
+            this.Text = "Show Value on Hover - Complex Mouse Demo";
             this.Load += new System.EventHandler(this.ShowValueOnHover_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
