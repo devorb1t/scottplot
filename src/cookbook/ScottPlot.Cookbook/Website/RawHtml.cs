@@ -10,6 +10,10 @@ namespace ScottPlot.Cookbook.Website
 
         public string Html { get; private set; }
 
-        public RawHtml(string html) => Html = html;
+        public RawHtml(string html, bool markdownToo)
+        {
+            Html = html;
+            Markdown = markdownToo ? html : "";
+        }
     }
 }
