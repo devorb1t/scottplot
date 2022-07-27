@@ -1,19 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace ScottPlot.Control;
 
-namespace ScottPlot.Control
+public enum MouseButton
 {
-    // TODO: create an abstraction so users can define their own buttons
-    public enum MouseButton
-    {
-        Unknown,
-        Left,
-        Right,
-        Middle,
-        WheelUp,
-        WheelDown,
-        WheelLeft,
-        WheelRight,
-    }
+    Unknown,
+    Left,
+    Right,
+    Middle,
 }
