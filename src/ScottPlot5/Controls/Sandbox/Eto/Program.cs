@@ -1,14 +1,14 @@
 ﻿using Eto.Forms;
 
 
-namespace Eto
+namespace ScottPlot.Sandbox.Eto
 {
     static class Program
     {
         [STAThread]
         static void Main(string[] args)
         {
-            new Application(global::Eto.Platform.Detect).Run(new MainWindow());
+            new Application(global::Eto.Platforms.WinForms).Run(new MainWindow());
         }
     }
 }
