@@ -4,7 +4,7 @@
 /// This data source has Xs and Ys defined in fixed-length arrays.
 /// Changes made to the contents of the arrays will appear when the plot is rendered.
 /// </summary>
-public class XYArrays : IDataSource
+public class XYArrays : ICoordinateSource
 {
     private readonly double[] Xs;
     private readonly double[] Ys;
@@ -47,4 +47,16 @@ public class XYArrays : IDataSource
         CoordinateRect rect = GetLimits().Rect;
         return new CoordinateRange(rect.YMin, rect.YMin);
     }
+
+    public IEnumerator<Coordinates> GetEnumerator()
+    {
+        int i = 0;
+        while (i < Count)
+        {
+            i++;
+            yield return new Coordinates(Xs[i], Ys[i]);
+        }
+    }
+
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
