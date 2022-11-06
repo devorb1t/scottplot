@@ -1,4 +1,5 @@
 ﻿using ScottPlot.MinMaxSearchStrategies;
+using System;
 
 namespace ScottPlot.Plottable
 {
@@ -11,7 +12,7 @@ namespace ScottPlot.Plottable
     {
         public SignalPlot() : base()
         {
-            Strategy = new LinearDoubleOnlyMinMaxStrategy();
+            Strategy = new MinMaxSearchStrategies.LinearDoubleOnlyMinMaxStrategy();
         }
 
         public override string ToString()
