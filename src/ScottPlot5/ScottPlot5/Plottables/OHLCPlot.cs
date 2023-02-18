@@ -57,15 +57,18 @@ public class OhlcPlot : IPlottable
             float left = Axes.GetPixelX(leftTime.ToNumber());
             float right = Axes.GetPixelX(rightTime.ToNumber());
 
-            path.MoveTo(center, top);
-            path.LineTo(center, bottom);
-
             float open = Axes.GetPixelY(ohlc.Open);
             float close = Axes.GetPixelY(ohlc.Close);
 
+            // center line
+            path.MoveTo(center, top);
+            path.LineTo(center, bottom);
+
+            // left peg
             path.MoveTo(left, open);
             path.LineTo(center, open);
 
+            // right peg
             path.MoveTo(center, close);
             path.LineTo(right, close);
         }
