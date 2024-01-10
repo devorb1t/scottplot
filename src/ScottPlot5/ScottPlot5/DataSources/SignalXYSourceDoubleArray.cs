@@ -5,29 +5,38 @@ public class SignalXYSourceDoubleArray(double[] xs, double[] ys) : ISignalXYSour
     public double[] Xs = xs;
     public double[] Ys = ys;
 
-    public int Length => Ys.Length;
-
-    /// <summary>
-    /// Return the horizontal span covered by these data
-    /// </summary>
-    public CoordinateRangeStruct GetRangeX()
-    {
-        return new CoordinateRangeStruct(Xs[0], Xs[Length - 1]);
-    }
-
-    /// <summary>
-    /// Return the vertical span covered by these data
-    /// </summary>
-    public CoordinateRangeStruct GetRangeY()
-    {
-        return GetRangeY(0, Length - 1);
-    }
-
     public AxisLimits GetAxisLimits()
     {
-        CoordinateRangeStruct xRange = GetRangeX();
-        CoordinateRangeStruct yRange = GetRangeY();
+        double xMin = Xs[0];
+        double xMax = Xs[Xs.Length - 1];
+        CoordinateRangeStruct xRange = new(xMin, xMax);
+        CoordinateRangeStruct yRange = GetRangeY(0, Ys.Length - 1);
         return new AxisLimits(xRange, yRange);
+    }
+
+    public Pixel[] GetPixelsToDraw(RenderPack rp, IAxes axes)
+    {
+        // determine the range of data in view
+        (Pixel[] PointBefore, int dataIndexFirst) = GetFirstPoint(axes);
+        (Pixel[] PointAfter, int dataIndexLast) = GetLastPoint(axes);
+        IndexRange columnIndexRange = new(dataIndexFirst, dataIndexLast);
+
+        // get all points in view
+        IEnumerable<Pixel> VisiblePoints = Enumerable.Range(0, (int)Math.Ceiling(rp.DataRect.Width))
+            .Select(pixelColumnIndex => GetColumnPixels(pixelColumnIndex, columnIndexRange, rp, axes))
+            .SelectMany(x => x);
+
+        // combine with one extra point before and after
+        Pixel[] points = [.. PointBefore, .. VisiblePoints, .. PointAfter];
+
+        // use interpolation at the edges to prevent points from going way off the screen
+        if (PointBefore.Length > 0)
+            InterpolateBefore(rp, points);
+
+        if (PointAfter.Length > 0)
+            InterpolateAfter(rp, points);
+
+        return points;
     }
 
     /// <summary>
@@ -103,31 +112,6 @@ public class SignalXYSourceDoubleArray(double[] xs, double[] ys) : ISignalXYSour
         }
     }
 
-    public Pixel[] GetPixelsToDraw(RenderPack rp, IAxes axes)
-    {
-        // determine the range of data in view
-        (Pixel[] PointBefore, int dataIndexFirst) = GetFirstPoint(axes);
-        (Pixel[] PointAfter, int dataIndexLast) = GetLastPoint(axes);
-        IndexRange columnIndexRange = new(dataIndexFirst, dataIndexLast);
-
-        // get all points in view
-        IEnumerable<Pixel> VisiblePoints = Enumerable.Range(0, (int)Math.Ceiling(rp.DataRect.Width))
-            .Select(pixelColumnIndex => GetColumnPixels(pixelColumnIndex, columnIndexRange, rp, axes))
-            .SelectMany(x => x);
-
-        // combine with one extra point before and after
-        Pixel[] points = [.. PointBefore, .. VisiblePoints, .. PointAfter];
-
-        // use interpolation at the edges to prevent points from going way off the screen
-        if (PointBefore.Length > 0)
-            InterpolateBefore(rp, points);
-
-        if (PointAfter.Length > 0)
-            InterpolateAfter(rp, points);
-
-        return points;
-    }
-
     /// <summary>
     /// If data is off to the screen to the left, 
     /// returns information about the closest point off the screen
@@ -166,7 +150,7 @@ public class SignalXYSourceDoubleArray(double[] xs, double[] ys) : ISignalXYSour
         }
         else
         {
-            return ([], Length - 1);
+            return ([], Ys.Length - 1);
         }
     }
 
