@@ -46,6 +46,7 @@ public partial class DataStreamer : Form, IDemoWindow
             {
                 Streamer.ManageAxisLimits = true;
                 formsPlot1.Interaction.Disable();
+                formsPlot1.Plot.Axes.AutoScale();
             }
             else
             {
