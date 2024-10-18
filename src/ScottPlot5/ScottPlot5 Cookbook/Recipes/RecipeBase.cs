@@ -10,9 +10,9 @@ namespace ScottPlotCookbook.Recipes;
 /// </summary>
 public abstract class RecipeBase : IRecipe
 {
-    public static int ImageWidth = 400;
+    public static int ImageWidth { get; set; } = 400;
 
-    public static int ImageHeight = 300;
+    public static int ImageHeight { get; set; } = 300;
 
     public abstract string Name { get; }
 
