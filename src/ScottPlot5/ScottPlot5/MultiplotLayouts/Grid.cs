@@ -14,7 +14,6 @@ public class Grid(int columns) : IMultiplotLayout
         {
             int x = i % Columns;
             int y = i / Columns;
-            Console.WriteLine($"{i}: {x}, {y}");
             FractionRect rect = FractionRect.GridCell(x, y, Columns, rows);
             yield return (rect, plots[i]);
         }
